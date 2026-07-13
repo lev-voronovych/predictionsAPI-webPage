@@ -1,0 +1,285 @@
+.header {
+    position: relative;
+    padding: 5rem 2rem;
+    text-align: center;
+    overflow: hidden;
+    border-radius: 30px;
+
+    background:
+        radial-gradient(circle at top left, rgba(126, 87, 194, 0.25), transparent 40%),
+        radial-gradient(circle at top right, rgba(255, 105, 180, 0.18), transparent 45%),
+        radial-gradient(circle at bottom, rgba(50, 20, 80, .45), transparent 60%),
+        linear-gradient(180deg, #07091b 0%, #0b1027 45%, #02040d 100%);
+}
+
+/* Велике сяйво */
+.header::before {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle,
+            rgba(130, 90, 255, 0.18),
+            transparent 70%);
+    top: -250px;
+    left: -180px;
+    filter: blur(50px);
+    animation: floatGlow 14s ease-in-out infinite;
+}
+
+/* Друга туманність */
+.header::after {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle,
+            rgba(255, 140, 220, .12),
+            transparent 70%);
+    right: -120px;
+    bottom: -180px;
+    filter: blur(60px);
+    animation: floatGlow2 18s ease-in-out infinite;
+}
+
+.stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.stars span {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow:
+        0 0 6px white,
+        0 0 12px #ffb7ff,
+        0 0 18px #8d6dff;
+    animation: twinkle 4s infinite ease-in-out;
+}
+
+/* Великі сяючі зірки */
+
+.stars span:nth-child(4n) {
+    width: 5px;
+    height: 5px;
+}
+
+.stars span:nth-child(5n) {
+    width: 2px;
+    height: 2px;
+}
+
+/* Позиції */
+
+.stars span:nth-child(1) {
+    left: 5%;
+    top: 15%;
+    animation-delay: 0s;
+}
+
+.stars span:nth-child(2) {
+    left: 15%;
+    top: 45%;
+    animation-delay: 1s;
+}
+
+.stars span:nth-child(3) {
+    left: 25%;
+    top: 20%;
+    animation-delay: 2s;
+}
+
+.stars span:nth-child(4) {
+    left: 38%;
+    top: 12%;
+    animation-delay: 1.5s;
+}
+
+.stars span:nth-child(5) {
+    left: 50%;
+    top: 35%;
+    animation-delay: .4s;
+}
+
+.stars span:nth-child(6) {
+    left: 62%;
+    top: 18%;
+    animation-delay: 2.2s;
+}
+
+.stars span:nth-child(7) {
+    left: 72%;
+    top: 60%;
+    animation-delay: .8s;
+}
+
+.stars span:nth-child(8) {
+    left: 83%;
+    top: 28%;
+    animation-delay: 1.8s;
+}
+
+.stars span:nth-child(9) {
+    left: 92%;
+    top: 18%;
+    animation-delay: 2.7s;
+}
+
+.stars span:nth-child(10) {
+    left: 12%;
+    top: 75%;
+    animation-delay: 1.2s;
+}
+
+.stars span:nth-child(11) {
+    left: 35%;
+    top: 72%;
+    animation-delay: 3s;
+}
+
+.stars span:nth-child(12) {
+    left: 58%;
+    top: 80%;
+    animation-delay: .7s;
+}
+
+.stars span:nth-child(13) {
+    left: 76%;
+    top: 76%;
+    animation-delay: 2.6s;
+}
+
+.stars span:nth-child(14) {
+    left: 90%;
+    top: 70%;
+    animation-delay: 1.4s;
+}
+
+.stars span:nth-child(15) {
+    left: 45%;
+    top: 55%;
+    animation-delay: 2s;
+}
+
+.title-shell {
+    position: relative;
+    display: inline-block;
+    padding: 2rem 3rem;
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, .05);
+    backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255, 255, 255, .08);
+
+    box-shadow:
+        0 0 25px rgba(118, 92, 255, .25),
+        inset 0 0 20px rgba(255, 255, 255, .04);
+
+    animation: floating 6s ease-in-out infinite;
+}
+
+.title-shell::before {
+    content: "✦";
+    position: absolute;
+    top: -15px;
+    left: -10px;
+    color: #ffd6ff;
+    font-size: 1.4rem;
+    animation: spinStar 10s linear infinite;
+}
+
+.title-shell::after {
+    content: "✦";
+    position: absolute;
+    bottom: -12px;
+    right: -10px;
+    color: #bba8ff;
+    font-size: 1rem;
+    animation: spinStar 8s linear infinite reverse;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 2.7rem;
+    color: white;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-shadow:
+        0 0 12px rgba(255, 255, 255, .4),
+        0 0 35px rgba(143, 115, 255, .5);
+}
+
+.header p {
+    margin-top: 1rem;
+    color: #c7cbe8;
+    font-size: 1.05rem;
+    letter-spacing: .08em;
+}
+
+/* Анімації */
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: .2;
+        transform: scale(.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.6);
+    }
+}
+
+@keyframes floating {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes floatGlow {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(80px, 40px);
+    }
+}
+
+@keyframes floatGlow2 {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(-60px, -30px);
+    }
+}
+
+@keyframes spinStar {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}

@@ -1,0 +1,342 @@
+.footer {
+    padding: 2rem 1rem 2rem;
+    background: rgba(255, 255, 255, 0.03);
+    color: #e9e7ff;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    position: relative;
+    overflow: visible;
+}
+
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #b58cff, transparent);
+    animation: shimmer 3s ease-in-out infinite;
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.footer-decoration {
+    font-size: 1.2rem;
+    color: #b58cff;
+    opacity: 0.4;
+    animation: twinkle 2s ease-in-out infinite;
+}
+
+.footer-decoration:last-child {
+    animation-delay: 1s;
+}
+
+.footer-text {
+    margin: 0;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    opacity: 0.9;
+    transition: all 0.3s ease;
+    flex: 1;
+}
+
+.footer-text:hover {
+    opacity: 1;
+    transform: scale(1.02);
+    color: #f5f7ff;
+}
+
+.footer-bottom {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.footer-year {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.3);
+    letter-spacing: 0.15em;
+}
+
+/* ===== Магічний шар ===== */
+.orb-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+.orb-panel {
+    position: relative;
+    display: inline-block;
+}
+
+/* Контент передбачення (спливаючий блок) */
+.prediction-popup {
+    position: absolute;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 320px;
+    background: radial-gradient(circle at center, #1a1a3e, #0d0d1a);
+    border-radius: 20px;
+    border: 1px solid rgba(181, 140, 255, 0.25);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 80px rgba(139, 92, 246, 0.15);
+    padding: 1.5rem;
+    text-align: center;
+    animation: fadeSlideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 20;
+}
+
+.popup-loader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.loader-ring {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    border-top-color: #b58cff;
+    animation: spin 1s linear infinite;
+}
+
+.popup-loader span {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    color: #c7d2fe;
+}
+
+.popup-error {
+    color: #f87171;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.popup-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 90px;
+}
+
+.popup-text {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #e9e7ff;
+    text-align: center;
+}
+
+/* Магічний шар (кнопка) */
+.magic-orb {
+    width: 70px;
+    height: 70px;
+    background: radial-gradient(circle at 30% 30%, #7c3aed, #4c1d95);
+    border-radius: 50%;
+    border: 2px solid rgba(181, 140, 255, 0.3);
+    box-shadow: 0 0 40px rgba(139, 92, 246, 0.2), inset 0 -10px 30px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+}
+
+.orb-star {
+    font-size: 2rem;
+    color: rgba(255, 255, 255, 0.8);
+    text-shadow: 0 0 20px rgba(181, 140, 255, 0.6);
+    transition: all 0.3s ease;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.orb-glow {
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, rgba(139, 92, 246, 0.3), transparent 70%);
+    filter: blur(15px);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.magic-orb:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 60px rgba(139, 92, 246, 0.4), inset 0 -10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.magic-orb:hover .orb-glow {
+    opacity: 0.5;
+}
+
+.magic-orb.active {
+    transform: scale(0.9);
+    box-shadow: 0 0 80px rgba(139, 92, 246, 0.6), inset 0 -10px 30px rgba(0, 0, 0, 0.4);
+    animation: orbPulse 2s ease-in-out infinite;
+}
+
+.magic-orb.active .orb-glow {
+    opacity: 0.8;
+    animation: glowPulse 2s ease-in-out infinite;
+}
+
+/* Анімації */
+@keyframes shimmer {
+
+    0%,
+    100% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.8;
+        transform: scale(1.2);
+    }
+}
+
+@keyframes orbPulse {
+
+    0%,
+    100% {
+        transform: scale(0.9);
+    }
+
+    50% {
+        transform: scale(0.95);
+    }
+}
+
+@keyframes glowPulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes floatIcon {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(15px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1);
+    }
+}
+
+/* Адаптивність */
+@media (max-width: 600px) {
+    .footer-content {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+
+    .footer-decoration {
+        display: none;
+    }
+
+    .footer-text {
+        font-size: 0.85rem;
+    }
+
+    .magic-orb {
+        width: 60px;
+        height: 60px;
+    }
+
+    .orb-star {
+        font-size: 1.6rem;
+    }
+
+    .prediction-popup {
+        width: 280px;
+        padding: 1.2rem;
+        bottom: 70px;
+    }
+
+    .popup-content h4 {
+        font-size: 1rem;
+    }
+
+    .popup-content p {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .prediction-popup {
+        width: 240px;
+        padding: 1rem;
+        bottom: 65px;
+    }
+
+    .magic-orb {
+        width: 50px;
+        height: 50px;
+    }
+
+    .orb-star {
+        font-size: 1.3rem;
+    }
+}
